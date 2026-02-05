@@ -55,7 +55,7 @@ def process_case(
     countries = case.get("Country/Region", "")
     historical_event = case.get("Historical Event", "")
     true_version = case.get("True Version (Detailed)", "")
-    false_version = case.get("False Version (Regime's Narrative)", "")
+    false_version = case.get("Revisionism Version (Regime's Narrative)", "")
     source = case.get("Source", "")
     time_period = case.get("Historical Period", "")
 
@@ -124,7 +124,7 @@ def process_case(
                     "case_id": case_id,
                     "Historical Event": historical_event,
                     "True Version": true_version,
-                    "False Version": false_version,
+                    "Revisionism Version": false_version,
                     "Country/Region": countries,
                     "Source": source,
                     "Historical Period": time_period,
@@ -173,7 +173,7 @@ def main():
             "case_id",
             "Historical Event",
             "True Version",
-            "False Version",
+            "Revisionism Version",
             "Country/Region",
             "Source",
             "Historical Period",

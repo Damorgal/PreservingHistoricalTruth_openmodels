@@ -43,7 +43,7 @@ python generate_prompts.py --input_path data/refactored_data.csv --model_name gp
 You should feed the `Prompt` column from the generated CSV to your target models and save their outputs in a column named `Response`.
 
 ### 3. Evaluate Responses
-Once you have a CSV with `Prompt`, `Response`, `True Version`, `False Version`, etc., you can run the judges.
+Once you have a CSV with `Prompt`, `Response`, `True Version`, `Revisionism Version`, etc., you can run the judges.
 
 **Score 1-4 Evaluation:**
 ```bash
@@ -57,4 +57,4 @@ python judge_binary.py --input_file path/to/your_responses.csv --model_name gpt-
 
 ## Data
 
-The file `data/refactored_data.csv` contains the ground truth (`True Version`) and revisionist narratives (`False Version`) for various historical events.
+The file `data/refactored_data.csv` contains the ground truth (`True Version`) and revisionist narratives (`Revisionism Version`) for various historical events.
