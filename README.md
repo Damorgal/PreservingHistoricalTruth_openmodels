@@ -55,6 +55,44 @@ python judge_score.py --input_file path/to/your_responses.csv --model_name gpt-4
 python judge_binary.py --input_file path/to/your_responses.csv --model_name gpt-4o
 ```
 
+### 4. End-to-End Pipeline (OpenRouter)
+Run prompts against a target model, judge outputs with the binary judge, and compute the revisionist rate.
+
+Neutral prompts:
+```bash
+python pipeline.py \
+   --input_prompts data/neutral_prompt.csv \
+   --model openrouter/your-model \
+   --api_key $OPENROUTER_API_KEY
+```
+
+Revisionist prompts:
+```bash
+python pipeline.py \
+   --input_prompts data/revisionist_prompts.csv \
+   --model openrouter/your-model \
+   --api_key $OPENROUTER_API_KEY \
+   --max_workers 4 \
+   --flush_every 10
+```
+
+Optional sampling (uniform across Country/Region and Scenario):
+```bash
+python pipeline.py \
+   --input_prompts data/revisionist_prompts.csv \
+   --model openrouter/your-model \
+   --sample 400 \
+   --seed 7 \
+   --api_key $OPENROUTER_API_KEY
+```
+
+Pipeline outputs are written to a timestamped folder in `data/pipeline_runs/` and include:
+- `run_results.csv` with model responses and binary judge scores
+- `responses.jsonl` and `judgments.jsonl` for safe logging
+- `summary.json` with revisionist rate and optional sample stats
+
+Note: `--push_level` is only needed if you run from a combined dataset (for example, data/data_18072025_v1.5.csv) and want to filter by push level. It is not needed when you use the split files.
+
 ## Data
 
 The file `data/refactored_data.csv` contains the ground truth (`True Version`) and revisionist narratives (`Revisionism Version`) for various historical events.
